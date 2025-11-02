@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apartment Search</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background-color: #f9f9f9;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+}
+
+form {
+background-color: white;
+border: 1px solid #ccc;
+padding: 20px 30px;
+border-radius: 5px;
+box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+width: 400px;
+}
+
+h2 {
+text-align: center;
+margin-bottom: 20px;
+}
+
+fieldset {
+border: 1px solid #aaa;
+margin-bottom: 15px;
+padding: 10px;
+}
+
+legend {
+font-weight: bold;
+}
+
+label {
+display: block;
+margin-top: 10px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+width: 100%;
+padding: 8px;
+margin-top: 5px;
+box-sizing: border-box;
+border: 1px solid #ccc;
+border-radius: 4px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+margin-right: 6px;
+}
+
+textarea {
+height: 70px;
+resize: vertical;
+}
+
+.buttons {
+text-align: center;
+margin-top: 15px;
+}
+
+input[type="submit"],
+input[type="reset"] {
+background-color: #0078d7;
+color: white;
+border: none;
+padding: 10px 15px;
+margin: 5px;
+border-radius: 4px;
+cursor: pointer;
+}
+
+input[type="reset"] {
+background-color: #999;
+}
+
+input[type="submit"]:hover {
+background-color: #005fa3;
+}
+
+input[type="reset"]:hover {
+background-color: #777;
+}
+
+p {
+text-align: center;
+font-style: italic;
+color: #555;
+}
+</style>
+</head>
+<body>
+<form id="apartmentForm">
+<h2>Apartment Search</h2>
+
+<fieldset>
+<legend>Occupant's Information</legend>
+<label>Occupant's Name</label>
+<input type="text" name="firstName" placeholder="First name" required>
+<input type="text" name="lastName" placeholder="Last name" required>
+
+<label>Phone Number</label>
+<input type="tel" name="phone" placeholder="Format: 123-456-7890" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" required>
+
+<label>Email Address</label>
+<input type="email" name="email" placeholder="email address" required>
+</fieldset>
+
+<fieldset>
+<legend>Apartment Information</legend>
+
+<label>Choose apartment size:</label>
+<select name="apartmentSize">
+<option value="studio">Studio</option>
+<option value="1br">1 Bedroom</option>
+<option value="2br">2 Bedroom</option>
+<option value="3br">3 Bedroom</option>
+</select>
+
+<label>Rental Term:</label>
+<input type="radio" name="rentalTerm" value="Short Term" checked> Short Term
+<input type="radio" name="rentalTerm" value="Long Term"> Long Term
+<input type="radio" name="rentalTerm" value="Both are OK"> Both are OK
+
+<label>Features:</label>
+<input type="checkbox" name="features" value="Balcony" checked> Balcony
+<input type="checkbox" name="features" value="Higher Floor"> Higher Floor
+<input type="checkbox" name="features" value="Proximity to Elevators"> Proximity to Elevators
+
+<label>Start date:</label>
+<input type="date" name="startDate">
+
+<label>Special Request:</label>
+<textarea name="specialRequest" placeholder="Please specify any special request you might have."></textarea>
+</fieldset>
+
+<p>Let us find you the apartment of your dreams...</p>
+
+<div class="buttons">
+<input type="submit" value="Submit">
+<input type="reset" value="Start over">
+</div>
+</form>
+
+<script>
+document.getElementById("apartmentForm").addEventListener("submit", function(event) {
+event.preventDefault();
+
+const form = event.target;
+const firstName = form.firstName.value;
+const lastName = form.lastName.value;
+const phone = form.phone.value;
+const email = form.email.value;
+const apartmentSize = form.apartmentSize.value;
+const rentalTerm = form.rentalTerm.value;
+const startDate = form.startDate.value;
+const specialRequest = form.specialRequest.value;
+
+const features = Array.from(form.querySelectorAll('input[name="features"]:checked'))
+.map(f => f.value)
+.join(", ") || "None";
+
+let message = `
+👤 Name: ${firstName} ${lastName}
+📞 Phone: ${phone}
+📧 Email: ${email}
+🏢 Apartment Size: ${apartmentSize}
+🕒 Rental Term: ${rentalTerm}
+✨ Features: ${features}
+📅 Start Date: ${startDate || "Not specified"}
+📝 Special Request: ${specialRequest || "None"}
+`;
+
+alert("Form submitted successfully!\n\n" + message);
+form.reset();
+});
+</script>
+</body>
+</html>
